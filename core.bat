@@ -3,7 +3,7 @@ title core
 chcp 65001 >nul
 for /F %%A in ('echo prompt $E ^| cmd') do set "esc=%%A"
 setlocal EnableDelayedExpansion
-
+color d
 
 set "reset=%esc%[0m"
 set "purple=%esc%[95m"
