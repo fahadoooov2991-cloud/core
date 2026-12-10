@@ -3,7 +3,7 @@ title core
 chcp 65001 >nul
 for /F %%A in ('echo prompt $E ^| cmd') do set "esc=%%A"
 setlocal EnableDelayedExpansion
-color d
+
 
 set "reset=%esc%[0m"
 set "purple=%esc%[95m"
@@ -67,11 +67,16 @@ set /p command=/%green%%login%%reset%~$
 
 
 if /i "%command%"=="cls" goto menu
-if /i "%command%"=="settings" goto settings
 if /i "%command%"=="installed apps" goto apps
 if /i "%command%"=="system tools" goto systemtools
 if /i "%command%"=="echo" goto echo
 if /i "%command%"=="help" goto help
+if /i "%command%"=="reboot" (
+start "" "%~f0"
+    exit
+)
+
+
 
 echo.
 [%red%error%reset%] command not found.!
@@ -107,9 +112,9 @@ echo      │     [network]                                                     
 echo      │                                                                        │
 echo      │     [clock]                                                            │
 echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
+echo      │     [taskmanger]                                                       │         
+echo      │                                                                        │ 
+echo      │      [settings]                                                        │
 echo      │                                                                        │
 echo      │                                                                        │
 echo      │                                                                        │
@@ -123,6 +128,9 @@ set /p system=choice:
 if /i "%system%"=="network" ipconfig /all
 if /i "%system%"=="clock" start "" %USERPROFILE%core\apps\system tools\clock.bat
 if /i "%system%"=="cls" goto menu 
+if /i "%system%"=="settings" goto settings
+if /i "%system%"=="taskmanger" goto taskmanger
+
 echo.
 echo [%red%error%reset%] command not found.!
 pause >nul
@@ -137,7 +145,7 @@ if /i "%clock%"=="cls" goto menu
 
 
 :apps 
-dir /b "%USERPROFILE%\Documents\core\apps"
+for /f "delims=" %%F in ('dir /b "%USERPROFILE%\Documents\core\apps"') do echo %ESC%[94m%%F%ESC%[0m
 set /p app=
 if /i "%app%"=="number guesser.bat" call "%USERPROFILE%\Documents\core\apps\number guesser.bat"
 if /i "%app%"=="note.bat" call "%USERPROFILE%\Documents\core\apps\note.bat"
@@ -249,8 +257,26 @@ echo ================================================
 echo                  commands
 echo ================================================
 echo apps > installed apps
-echo system > system tools
-echo 
-echo clear screen > cls 
-echo 
+echo system > system tools 
+echo clear screen > cls
+echo echo > display text
+echo settings > settings
+echo reboot > restart core
+echo ================================================
+echo.
+   
 
+:taskmanger
+set "task1=list /p"
+set "task2=kill /p"
+set "task3=kill /f /p"
+set "task4=cls"
+
+
+
+set /p task=%USERPROFILE%~$
+
+if /i"%task%"=="%task1%" tasklist
+if /i"%task%"=="%task2%" set /p taskname=task name: & taskkill /im "%taskname%"
+if /i"%task%"=="%task3%" set /p taskname=task name: & taskkill /f /im "%taskname%"
+if /i"%task%"=="%task4%" goto menu
