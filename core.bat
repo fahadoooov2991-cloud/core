@@ -27,8 +27,8 @@ set "brightwhite=%esc%[97m"
 
 
 :checkuser
-if exist "C:\Users\fahad\Documents\core\ownerlogin.txt" (
-goto :menu    
+if exist "C:\Users\fahad\Documents\CORE\data\userdata\ownerlog.txt" (
+    goto menu
 ) else (
 set /p username=username:  
 goto :menu
@@ -71,6 +71,11 @@ if /i "%command%"=="installed apps" goto apps
 if /i "%command%"=="system tools" goto systemtools
 if /i "%command%"=="echo" goto echo
 if /i "%command%"=="help" goto help
+if /i "%command%"=="date" (
+date
+pause >nul 
+goto :menu
+)
 if /i "%command%"=="reboot" (
 start "" "%~f0"
     exit
@@ -114,7 +119,7 @@ echo      │     [clock]                                                       
 echo      │                                                                        │
 echo      │     [taskmanger]                                                       │         
 echo      │                                                                        │ 
-echo      │      [settings]                                                        │
+echo      │     [settings]                                                         │
 echo      │                                                                        │
 echo      │                                                                        │
 echo      │                                                                        │
@@ -126,7 +131,7 @@ echo.
 
 set /p system=choice:
 if /i "%system%"=="network" ipconfig /all
-if /i "%system%"=="clock" start "" %USERPROFILE%core\apps\system tools\clock.bat
+if /i "%system%"=="clock" start "" %USERPROFILE%\core\apps\system tools\clock.bat
 if /i "%system%"=="cls" goto menu 
 if /i "%system%"=="settings" goto settings
 if /i "%system%"=="taskmanger" goto taskmanger
@@ -195,11 +200,10 @@ if "%settings%"=="color tool" (
 echo 0 = %black%black%reset% 
 echo 1 = %blue%blue%reset%
 echo 2 = %green%green%reset%
-echo 3 = aqua
-echo 4 = %red%red%reset%
-echo 5 = %purple%purple%reset%
-echo 6 = %yellow%yellow%reset%
-echo 7 = %white%white%reset%
+echo 3 = %red%red%reset%
+echo 4 = %purple%purple%reset%
+echo 5 = %yellow%yellow%reset%
+echo 6 = %white%white%reset%
 set /p color2=choice: 
 )
     if "%color2%"=="0" (
@@ -267,16 +271,48 @@ echo.
    
 
 :taskmanger
+set "task0=cls"
 set "task1=list /p"
 set "task2=kill /p"
 set "task3=kill /f /p"
-set "task4=cls"
-
+set "task4=task /f /n"
+set "task5=help"
 
 
 set /p task=%USERPROFILE%~$
+if "%task%"=="exit" goto :menu
+if /i "%task%"=="%task0%" cls 
+if /i "%task%"=="%task1%" tasklist
+if /i "%task%"=="%task2%" set /p taskname=task name: & taskkill /im %green%"%taskname%"
+if /i "%task%"=="%task3%" set /p taskname=task name: & taskkill /f /im %green%"%taskname%"
+if /i "%task%"=="%task4%" set /p taskname=task name: & tasklist | findstr /I %green%"%taskname%" 
+if /i "%task%"=="task -help" goto :help1
+if /i "%task%"=="%task5%" goto help1 
+%reset%
+pause >nul
 
-if /i"%task%"=="%task1%" tasklist
-if /i"%task%"=="%task2%" set /p taskname=task name: & taskkill /im "%taskname%"
-if /i"%task%"=="%task3%" set /p taskname=task name: & taskkill /f /im "%taskname%"
-if /i"%task%"=="%task4%" goto menu
+
+
+
+:help1
+cls
+echo Type one of these commands at the prompt:
+echo.
+echo list /p       - List all running processes
+echo kill /p       - Close a process by its image name
+echo kill /f /p    - Force close a process by its image name
+echo task /f /n    - Find a process by name
+echo task -help          - Show this page
+echo.
+echo Examples:
+echo   list /p
+echo   task /f /n
+echo   Enter LeagueClient.exe when asked for a task name.
+echo.
+echo Warning: Force closing a process can cause unsaved work to be lost.
+if errorlevel 0 (
+    cls
+goto taskmanger
+)
+echo.
+pause
