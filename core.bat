@@ -87,7 +87,7 @@ echo.
 [%red%error%reset%] command not found.!
 pause >nul
 goto menu
-
+e
 :echo 
 set /p echo=echo 
 echo %green%%echo%%reset%
@@ -113,9 +113,7 @@ echo %esc%[0m
 
 echo      ╔────────────────────────────────────────────────────────────────────────╗
 echo      │                                                                        │
-echo      │     [network]                                                          │
-echo      │                                                                        │
-echo      │     [clock]                                                            │
+echo      │     [network]                                 [batchediter]            │
 echo      │                                                                        │
 echo      │     [taskmanger]                                                       │         
 echo      │                                                                        │ 
@@ -131,10 +129,14 @@ echo.
 
 set /p system=choice:
 if /i "%system%"=="network" ipconfig /all
-if /i "%system%"=="clock" start "" %USERPROFILE%\core\apps\system tools\clock.bat
 if /i "%system%"=="cls" goto menu 
 if /i "%system%"=="settings" goto settings
 if /i "%system%"=="taskmanger" goto taskmanger
+if /i "%system%"=="batchediter" (
+     start "" "C:\Users\fahad\Documents\CORE\apps\system tools\BAT-EDITOR.bat"
+echo [%green%start%reset%]
+pause 
+goto system tools
 
 echo.
 echo [%red%error%reset%] command not found.!
@@ -155,7 +157,6 @@ set /p app=
 if /i "%app%"=="number guesser.bat" call "%USERPROFILE%\Documents\core\apps\number guesser.bat"
 if /i "%app%"=="note.bat" call "%USERPROFILE%\Documents\core\apps\note.bat"
 if /i "%app%"=="cls" goto menu
-if /i "%app%"=="BatEditor.ps1" call "%USERPROFILE%\Documents\core\apps\batch edit.bat"
 echo.
 [%red%error%reset%] command is not found
 pause >nul
@@ -260,10 +261,10 @@ goto :settings
 echo ================================================
 echo                  commands
 echo ================================================
-echo apps > installed apps
-echo system > system tools 
-echo clear screen > cls
-echo echo > display text
+echo apps >             -installed apps
+echo system tools        -system tools 
+echo cls                   -clear screen
+echo display text           -echo
 echo settings > settings
 echo reboot > restart core
 echo ================================================
