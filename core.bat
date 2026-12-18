@@ -25,78 +25,42 @@ set "brightmagenta=%esc%[95m"
 set "brightcyan=%esc%[96m"
 set "brightwhite=%esc%[97m"
 
+set "error=[%red%error%reset%] command not found.!
+
 
 :checkuser
-if exist "C:\Users\fahad\Documents\CORE\data\userdata\ownerlog.txt" (
+if exist "C:\Users\fahad\Documents\CORE\data\userdata" (
     goto menu
 ) else (
 set /p username=username:  
-goto :menu
+goto menu
 )
 
 :menu
-cls
-echo %esc%[38;2;216;180;254m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;206;170;252m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;196;160;250m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠖⠃⠀⠀⠀⡁⠀⠀⠀⠀⠀⠐⠆⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⢔⡤⠊⠁⠀⠀⠀⠀⠀
-echo %esc%[38;2;186;150;248m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠁⠀⠀⠘⠁⢀⠀⠀⠀⠀⢈⠓⠂⠠⡄⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣶⠿⠞⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;176;140;246m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠒⠁⠀⠠⡚⠁⢀⣙⣀⣈⡩⠬⢁⠀⢑⠶⠤⡆⠤⡀⠀⠀⠀⠀⠀⠀⢀⠴⢲⣋⣽⣷⠟⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;166;130;244m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⢠⠀⠀⣶⠃⠗⣡⣶⣮⣿⡿⠿⠿⢿⣿⣷⣶⣤⣤⠤⠴⠦⠬⣤⣤⠄⣉⠉⠝⢲⣿⡷⠻⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;156;120;242m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠁⡀⡸⠁⣰⣿⡿⠛⠋⣁⡀⠤⠤⢄⡀⠈⠛⢯⣿⣟⣾⣶⣶⣮⣭⣵⣾⣿⣟⠿⠉⢨⠖⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;146;115;240m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⢠⠳⡧⣻⡿⠋⢀⠒⠉⠀⠀⠀⠀⠀⠀⠉⠢⠀⠀⠙⠛⣻⣿⣿⣿⢿⣿⣿⠟⡱⠖⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;136;110;238m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⢠⣧⠓⣾⣿⠁⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢦⣠⣾⣿⠿⣿⣿⣿⡿⣫⠏⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;126;105;236m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠂⢃⣸⣿⠇⢠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣿⠟⢿⠁⠸⡿⣿⣯⡶⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;116;100;234m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⢘⡄⠘⣿⣿⠀⠸⡀⠀⠀⠀⠀⠀⢀⣀⣴⣾⣿⡿⡟⡋⠐⡇⠀⢸⣿⣿⠃⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;106;100;232m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢡⠘⢰⣿⡿⡆⠀⣇⠀⣀⣠⣤⣶⣿⢷⢟⠻⠀⠈⠀⠀⠀⡇⠀⣼⣿⣿⠂⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;96;100;230m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⢀⡴⢯⣾⠟⡏⢀⣠⣿⣿⣿⣟⢟⡋⠅⠘⠉⠀⠀⠀⠀⢀⠀⠁⢠⣿⣟⠃⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;86;100;228m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⣻⣷⡿⢙⣩⣶⡿⠿⠛⠉⠑⢡⡁⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⣰⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;76;100;226m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣡⣾⣥⣾⢫⡦⠾⠛⠙⠉⠀⠀⢀⣀⠀⠈⠙⠓⠦⠤⠤⠀⠘⠁⢀⡤⣾⡿⠏⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;66;100;224m⠀⠀⠀⠀⠀⠀⠀⠀⠔⣴⣾⣿⣿⢟⢝⠢⠃⢀⣤⢴⣾⣮⣷⣶⢿⣶⡤⣐⡀⠀⣠⣤⢶⣪⣿⣿⡿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;56;100;222m⠀⠀⠀⠀⠀⠀⡀⣦⣾⡿⡛⠵⠺⢈⡠⠶⠿⠥⠥⡭⠉⠉⢱⡛⠻⠿⣿⣿⣿⣿⣿⠿⠿⠿⠟⠭⠛⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;46;100;220m⠀⠀⠀⢀⢴⠕⣋⠝⠕⠐⠀⠔⠉⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠁⠉⠁⠁⠁⠁⠈⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;37;99;235m⢀⣠⠁⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;37;99;235m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[38;2;37;99;235m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-echo %esc%[0m
-echo                                         welcome.
-echo _______________________________________________________________________________
-echo.
-echo %gray%[app]%reset% %brightblue%core%reset%           %yellow%[loc]%reset% menu      %brightcyan%[user]%reset% %username%
-echo.
-set /p command=/%green%%login%%reset%~$
 
+set /p choice2=:
 
-if /i "%command%"=="cls" goto menu
-if /i "%command%"=="installed apps" goto apps
-if /i "%command%"=="system tools" goto systemtools
-if /i "%command%"=="echo" goto echo
-if /i "%command%"=="help" goto help
-if /i "%command%"=="date" (
+if /i "%choice2%"=="cls" goto menu
+if /i "%choice2%"=="installed apps" goto apps
+if /i "%choice2%"=="systemtools" goto systemtools
+if /i "%choice2%"=="echo" goto echo
+if /i "%choice2%"=="help" goto help
+
+if /i "%choice2%"=="date" (
 date
 pause >nul 
 goto :menu
 )
-if /i "%command%"=="reboot" (
+
+
+if /i "%choice2%"=="reboot" (
 start "" "%~f0"
     exit
 )
-
-
-
 echo.
-[%red%error%reset%] command not found.!
-pause >nul
-goto menu
-e
-:echo 
-set /p echo=echo 
-echo %green%%echo%%reset%
-echo.
-pause >nul
-goto menu
-
-
-
+echo %error%
+timeout /t 1 /nobreak >nul
+goto :menu 
 
 
 :systemtools
@@ -115,7 +79,7 @@ echo      ╔──────────────────────�
 echo      │                                                                        │
 echo      │     [network]                                 [batchediter]            │
 echo      │                                                                        │
-echo      │     [taskmanger]                                                       │         
+echo      │     [taskmanger]                              [filemanger]             │         
 echo      │                                                                        │ 
 echo      │     [settings]                                                         │
 echo      │                                                                        │
@@ -127,11 +91,16 @@ echo      │                                                                   
 echo      ╚────────────────────────────────────────────────────────────────────────╝
 echo.
 
+
 set /p system=choice:
-if /i "%system%"=="network" ipconfig /all
+if /i "%system%"=="network" goto network
 if /i "%system%"=="cls" goto menu 
 if /i "%system%"=="settings" goto settings
 if /i "%system%"=="taskmanger" goto taskmanger
+if /i "%system%"=="filemanger" goto filemanger
+
+
+
 if /i "%system%"=="batchediter" (
      start "" "C:\Users\fahad\Documents\CORE\apps\system tools\BAT-EDITOR.bat"
 echo [%green%start%reset%]
@@ -269,7 +238,7 @@ echo settings > settings
 echo reboot > restart core
 echo ================================================
 echo.
-   
+goto menu   
 
 :taskmanger
 set "task0=cls"
@@ -317,3 +286,20 @@ goto taskmanger
 )
 echo.
 pause
+
+
+:filemanger
+set /p manger=
+pause >nul
+
+
+
+:network
+ipconfig /all 
+
+set /p network=command:  
+
+if /i "%network%"=="ipconfig /flushdns" ipconfig /flushdns
+if /i "%network%"=="ipconfig /renew" ipconfig /renew 
+if /i "%network%"=="ipconfig /release" ipconfig /release
+

@@ -6,7 +6,7 @@ for /f %%A in ('echo prompt $E ^| cmd') do set "esc=%%A"
 :command
 set /p command=choice:
 if /i "%command%"=="note edit" goto note
-if /i "%command%"=="note /d" dir /b "C:\Users\fahad\Documents\core\data\notesdata"
+if /i "%command%"=="note /d" dir /b "%~dp0..\data\notesdata"
 echo.
 pause >nul
 goto command
@@ -31,7 +31,7 @@ if /i "%save%"=="n" goto :note
 if /i "%save%"=="y" (
 set /p name=name:
 echo %note% >> %name%.txt
-move %name%.txt "%USERPROFILE%\Documents\core\data\notesdata"
+move %name%.txt "%~dp0..\data\notesdata"
 )
 
 echo.
