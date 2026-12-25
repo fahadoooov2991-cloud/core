@@ -4,6 +4,7 @@ chcp 65001 >nul
 for /F %%A in ('echo prompt $E ^| cmd') do set "esc=%%A"
 setlocal EnableDelayedExpansion
 
+set "//=rem"
 
 set "reset=%esc%[0m"
 set "purple=%esc%[95m"
@@ -14,7 +15,6 @@ set "yellow=%esc%[33m"
 set "blue=%esc%[34m"
 set "magenta=%esc%[35m"
 set "cyan=%esc%[36m"
-set "white=%esc%[37m"
 
 set "gray=%esc%[90m"
 set "brightred=%esc%[91m"
@@ -30,21 +30,51 @@ set "error=[%red%error%reset%] command not found.!
 
 :checkuser
 if exist "C:\Users\fahad\Documents\CORE\data\userdata" (
-    goto menu
+goto menu
 ) else (
 set /p username=username:  
 goto menu
 )
 
 :menu
+echo (page) %red%menu%reset%
+echo.
 
+echo %blue%----------------------------------------------------------------------%reset%
+echo %blue%----------------------------------------------------------------------%reset%
 set /p choice2=:
+echo %blue%----------------------------------------------------------------------%reset%
+echo %blue%----------------------------------------------------------------------%reset%
+echo.
 
 if /i "%choice2%"=="cls" goto menu
+
 if /i "%choice2%"=="installed apps" goto apps
+
 if /i "%choice2%"=="systemtools" goto systemtools
+
 if /i "%choice2%"=="echo" goto echo
+
 if /i "%choice2%"=="help" goto help
+
+if /i "%choice2%"=="list input" goto list
+
+
+echo.
+echo %error%
+cls
+goto menu
+
+:echo
+set /p echo=echo:
+echo %echo%
+if "%echo%"=="exit" goto menu
+echo.
+pause >nul
+goto echo 
+
+
+
 
 if /i "%choice2%"=="date" (
 date
@@ -64,32 +94,9 @@ goto :menu
 
 
 :systemtools
-echo %esc%[38;2;255;0;0m
-echo %esc%[38;2;255;15;25m                                             ░██
-echo %esc%[38;2;255;30;50m  ░███████     ░██    ░██     ░███████     ░████████     ░███████     ░█████████████
-echo %esc%[38;2;255;45;75m ░██           ░██    ░██    ░██              ░██       ░██    ░██    ░██   ░██   ░██
-echo %esc%[38;2;255;60;100m ░███████     ░██    ░██     ░███████        ░██       ░█████████    ░██   ░██   ░██
-echo %esc%[38;2;255;80;130m       ░██    ░██   ░███           ░██       ░██       ░██           ░██   ░██   ░██
-echo %esc%[38;2;255;110;155m░███████      ░█████░██     ░███████         ░████     ░███████     ░██   ░██   ░██
-echo %esc%[38;2;255;145;185m                     ░██
-echo %esc%[38;2;255;180;215m               ░███████
-echo %esc%[0m
+echo page %red%systemtools%reset%
 
-echo      ╔────────────────────────────────────────────────────────────────────────╗
-echo      │                                                                        │
-echo      │     [network]                                 [batchediter]            │
-echo      │                                                                        │
-echo      │     [taskmanger]                              [filemanger]             │         
-echo      │                                                                        │ 
-echo      │     [settings]                                                         │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      │                                                                        │
-echo      ╚────────────────────────────────────────────────────────────────────────╝
-echo.
+
 
 
 set /p system=choice:
@@ -98,14 +105,20 @@ if /i "%system%"=="cls" goto menu
 if /i "%system%"=="settings" goto settings
 if /i "%system%"=="taskmanger" goto taskmanger
 if /i "%system%"=="filemanger" goto filemanger
-
-
+if /i "%system%"=="update dir /b" dir /b "%USERPROFILE%"\Documents\core\update core\
+if /i "%system%"=="update /s" (
+      start "" "%USERPROFILE%\Documents\core\update core\core.py"
+ echo core.bat will be closed in 2 sec 
+timeout /t 2 /nobreak 
+    exit
+)    
 
 if /i "%system%"=="batchediter" (
-     start "" "C:\Users\fahad\Documents\CORE\apps\system tools\BAT-EDITOR.bat"
+start "" "%USERPROFILE%\Documents\CORE\apps\system tools\BAT-EDITOR.bat"
 echo [%green%start%reset%]
 pause 
 goto system tools
+)
 
 echo.
 echo [%red%error%reset%] command not found.!
@@ -121,13 +134,16 @@ if /i "%clock%"=="cls" goto menu
 
 
 :apps 
-for /f "delims=" %%F in ('dir /b "%USERPROFILE%\Documents\core\apps"') do echo %ESC%[94m%%F%ESC%[0m
 set /p app=
+if /i "%app%"=="dir /b apps" dir /b "%USERPROFILE%\Documents\CORE\apps\"
 if /i "%app%"=="number guesser.bat" call "%USERPROFILE%\Documents\core\apps\number guesser.bat"
 if /i "%app%"=="note.bat" call "%USERPROFILE%\Documents\core\apps\note.bat"
+if /i "%app%"=="type fast.py" call "%USERPROFILE%\Documents\core\apps\type fast.py"\
 if /i "%app%"=="cls" goto menu
+
+else
 echo.
-[%red%error%reset%] command is not found
+echo %error%
 pause >nul
 goto apps 
 
@@ -154,9 +170,6 @@ echo [%red%exit%reset%]
 echo.
 
 set /p settings=%green%choice%reset%:
-
-
-
 
 
 if "%settings%"=="window size" (
@@ -241,26 +254,26 @@ echo.
 goto menu   
 
 :taskmanger
+
+set /p task=%USERPROFILE%~$
+
 set "task0=cls"
 set "task1=list /p"
 set "task2=kill /p"
-set "task3=kill /f /p"
+set "task3=s"
 set "task4=task /f /n"
-set "task5=help"
+set "task5=task -help"
 
-
-set /p task=%USERPROFILE%~$
-if "%task%"=="exit" goto :menu
+if /i "%task%"=="exit" goto :menu
 if /i "%task%"=="%task0%" cls 
 if /i "%task%"=="%task1%" tasklist
 if /i "%task%"=="%task2%" set /p taskname=task name: & taskkill /im %green%"%taskname%"
 if /i "%task%"=="%task3%" set /p taskname=task name: & taskkill /f /im %green%"%taskname%"
 if /i "%task%"=="%task4%" set /p taskname=task name: & tasklist | findstr /I %green%"%taskname%" 
-if /i "%task%"=="task -help" goto :help1
 if /i "%task%"=="%task5%" goto help1 
 %reset%
 pause >nul
-
+goto taskmanger
 
 
 
@@ -280,21 +293,18 @@ echo   task /f /n
 echo   Enter LeagueClient.exe when asked for a task name.
 echo.
 echo Warning: Force closing a process can cause unsaved work to be lost.
-if errorlevel 0 (
-    cls
+pause >nul
 goto taskmanger
-)
-echo.
-pause
 
-
-:filemanger
+rem soon
+:filemangers
 set /p manger=
 pause >nul
 
 
 
 :network
+
 ipconfig /all 
 
 set /p network=command:  
@@ -303,3 +313,10 @@ if /i "%network%"=="ipconfig /flushdns" ipconfig /flushdns
 if /i "%network%"=="ipconfig /renew" ipconfig /renew 
 if /i "%network%"=="ipconfig /release" ipconfig /release
 
+
+:list
+rem list what ever the input is unless enter not spaces
+set /p input=:
+for %%a in (%green%%input%%reset%) do echo %%a
+pause >nul
+goto list
