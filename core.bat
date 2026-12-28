@@ -59,19 +59,15 @@ if /i "%choice2%"=="help" goto help
 
 if /i "%choice2%"=="list input" goto list
 
+if /i "%choice2%"=="settings" goto settings
+
+if /i "%choice2%"=="filemanger" goto filemanger
 
 echo.
 echo %error%
 cls
 goto menu
 
-:echo
-set /p echo=echo:
-echo %echo%
-if "%echo%"=="exit" goto menu
-echo.
-pause >nul
-goto echo 
 
 
 
@@ -87,6 +83,11 @@ if /i "%choice2%"=="reboot" (
 start "" "%~f0"
     exit
 )
+:echo
+set /p echo=echo:
+echo %echo%
+if "%echo%"=="exit" goto menu
+
 echo.
 echo %error%
 timeout /t 1 /nobreak >nul
@@ -102,7 +103,6 @@ echo page %red%systemtools%reset%
 set /p system=choice:
 if /i "%system%"=="network" goto network
 if /i "%system%"=="cls" goto menu 
-if /i "%system%"=="settings" goto settings
 if /i "%system%"=="taskmanger" goto taskmanger
 if /i "%system%"=="filemanger" goto filemanger
 if /i "%system%"=="update dir /b" dir /b "%USERPROFILE%"\Documents\core\update core\
@@ -114,7 +114,7 @@ timeout /t 2 /nobreak
 )    
 
 if /i "%system%"=="batchediter" (
-start "" "%USERPROFILE%\Documents\CORE\apps\system tools\BAT-EDITOR.bat"
+start "" "%USERPROFILE%\Documents\CORE\system tools\BAT-EDITOR.bat"
 echo [%green%start%reset%]
 pause 
 goto system tools
@@ -148,16 +148,7 @@ pause >nul
 goto apps 
 
 :settings 
-echo %esc%[38;2;216;180;254m ████ █████ █████ █████ ███ █   █  ███   ████
-echo %esc%[38;2;176;145;249m █     █       █     █    █  ██  █ █     █
-echo %esc%[38;2;126;115;239m  ███  ████    █     █    █  █ █ █ █  ██  ███
-echo %esc%[38;2;76;100;235m     █ █       █     █    █  █  ██ █   █     █
-echo %esc%[38;2;37;99;235m ████  █████   █     █   ███ █   █  ███  ████
-
-echo %esc%[0m
-echo.
-
-echo %gray%%reset% %brightblue%core%reset%           %yellow%[loc]%reset% settings      %brightcyan%[user]%reset% %login%
+echo (page) %red%settings%reset%
 echo.
 
 
@@ -176,7 +167,7 @@ if "%settings%"=="window size" (
 set /p line=lines= 
 set /p cols=cols=  
 mode con:    cols=%cols% lines=%lines%
-    goto :settings
+    goto settings
 )
 
 if "%settings%"=="color tool" (
@@ -260,7 +251,7 @@ set /p task=%USERPROFILE%~$
 set "task0=cls"
 set "task1=list /p"
 set "task2=kill /p"
-set "task3=s"
+set "task3=kill /im /f /t"
 set "task4=task /f /n"
 set "task5=task -help"
 
@@ -288,20 +279,23 @@ echo task /f /n    - Find a process by name
 echo task -help          - Show this page
 echo.
 echo Examples:
-echo   list /p
-echo   task /f /n
+
+                 
 echo   Enter LeagueClient.exe when asked for a task name.
 echo.
 echo Warning: Force closing a process can cause unsaved work to be lost.
 pause >nul
 goto taskmanger
 
-rem soon
-:filemangers
-set /p manger=
+
+:filemanger
+set manger=
+if "%manger%"=="echo folder"== dir /b "%USERPROFILE%\Documents\core"
+
+echo.
 pause >nul
-
-
+%error%
+goto filemanger
 
 :network
 
@@ -312,6 +306,7 @@ set /p network=command:
 if /i "%network%"=="ipconfig /flushdns" ipconfig /flushdns
 if /i "%network%"=="ipconfig /renew" ipconfig /renew 
 if /i "%network%"=="ipconfig /release" ipconfig /release
+rem more commands soon
 
 
 :list
