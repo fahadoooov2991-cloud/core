@@ -1,0 +1,79 @@
+WINDOWS BATCH: %~ SHORTCUT CHEAT SHEET
+======================================
+
+These shortcuts change how a batch argument is read.
+%0 = the batch file name
+%1 = first argument, %2 = second argument, ... %9 = ninth
+%* = all arguments (no %~ modifiers allowed)
+
+The ~ removes surrounding double quotes.
+The number at the end tells you which argument to use.
+
+Example
+  Run:    myfile.bat "C:\My Folder\notes.txt"
+  %1      = "C:\My Folder\notes.txt"
+  %~1     = C:\My Folder\notes.txt
+
+ALL MODIFIERS
+-------------
+Use these with an argument number, such as 0 or 1.
+
+%~1      Remove surrounding quotes
+%~f1     Full path, including drive and file name
+%~d1     Drive letter, such as C:
+%~p1     Folder path, such as \My Folder\ (no drive)
+%~n1     File name without extension, such as notes
+%~x1     Extension, such as .txt
+%~s1     Full path using short names when available
+%~a1     File attributes
+%~t1     File date and time
+%~z1     File size in bytes
+
+%~$PATH:1
+         Look for the argument in folders listed in PATH.
+         Returns the full path of the first matching file.
+         Returns nothing if no match is found.
+
+File attributes, date and size need an existing file.
+Short names depend on the file system and may be unavailable.
+
+COMBINE MODIFIERS
+-----------------
+%~dp0    Drive and folder of this batch file
+%~f0     Full path of this batch file
+%~nx1    File name and extension of the first argument
+%~dp1    Drive and folder of the first argument
+%~ftza1  Full path, date/time, size and attributes
+
+COMMON EXAMPLES
+---------------
+Open another batch file in the same folder:
+  start "" "%~dp0timer.bat"
+
+Print the first argument without surrounding quotes:
+  echo %~1
+
+Print just the name of the current batch file:
+  echo %~n0
+
+FOR LOOPS
+---------
+In a .bat file, FOR variables use two percent signs.
+The same modifiers work with them.
+
+  for %%F in (*.txt) do echo %%~nxF
+
+This prints the name and extension of each matching text file.
+
+At the CMD prompt, use one percent sign:
+  for %F in (*.txt) do echo %~nxF
+
+KEEP IN MIND
+------------
+%~1 means an argument. %name% means an environment variable.
+Keep quotes around paths in commands when they might contain spaces.
+
+Microsoft reference
+-------------------
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/call
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/for

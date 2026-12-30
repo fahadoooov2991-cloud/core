@@ -25,7 +25,7 @@ set "brightmagenta=%esc%[95m"
 set "brightcyan=%esc%[96m"
 set "brightwhite=%esc%[97m"
 
-set "error=[%red%error%reset%] command not found.!
+set "error=[%brightred%error%reset%] command not found.!
 
 :checkuser
 if exist "%USERPROFILE%\Documents\CORE\data\userdata\ownerlog.txt" (
@@ -38,22 +38,21 @@ goto menu
 echo (page) %red%menu%reset%
 echo.
 
-echo %blue%----------------------------------------------------------------------%reset%
-echo %blue%----------------------------------------------------------------------%reset%
+
 set /p choice2=:
-echo %blue%----------------------------------------------------------------------%reset%
-echo %blue%----------------------------------------------------------------------%reset%
 echo.
 
 if /i "%choice2%"=="exit" exit
 
-if /i "%choice2%"=="free typing" goto freetyping
-
 if /i "%choice2%"=="cls" goto menu
+
+if /i "%choice2%"=="timer" goto timer
 
 if /i "%choice2%"=="installed apps" goto apps
 
 if /i "%choice2%"=="systemtools" goto systemtools
+
+if /i "%choice2%"=="free type" goto freetyping
 
 if /i "%choice2%"=="echo" goto echo
 
@@ -65,13 +64,11 @@ if /i "%choice2%"=="settings" goto settings
 
 if /i "%choice2%"=="filemanger" goto filemanger
 
-echo.
-echo %error%
-cls
-goto menu
 
-
-
+if /i "%choice2%"=="ping" (
+    set /p ping=ping:
+start "" "%USERPROFILE%\Documents\core\apps" ping %ping%
+)
 
 
 if /i "%choice2%"=="date" (
@@ -85,16 +82,17 @@ if /i "%choice2%"=="reboot" (
 start "" "%~f0"
     exit
 )
-:echo
-set /p echo=echo:
-echo %echo%
-if "%echo%"=="exit" goto menu
+
 
 echo.
 echo %error%
 timeout /t 1 /nobreak >nul
 goto :menu 
 
+:echo
+set /p echo=echo:
+echo %echo%
+if "%echo%"=="exit" goto menu
 
 :systemtools
 echo (page) %red%systemtools%reset%
@@ -246,11 +244,12 @@ echo.
 goto menu   
 
 :freetyping
-set /p line=
+set /p free=
+echo.
 
-
-
-
+echo %free%
+pause 
+goto menu
 
 
 :taskmanger
@@ -317,6 +316,11 @@ if /i "%network%"=="ipconfig /flushdns" ipconfig /flushdns
 if /i "%network%"=="ipconfig /renew" ipconfig /renew 
 if /i "%network%"=="ipconfig /release" ipconfig /release
 rem more commands soon
+
+:timer
+set /p "timer=Enter time in seconds: "
+start "" "%USERPROFILE%\Documents\core\apps\timer.bat" %timer%
+
 
 
 :list
