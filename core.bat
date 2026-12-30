@@ -4,7 +4,7 @@ chcp 65001 >nul
 for /F %%A in ('echo prompt $E ^| cmd') do set "esc=%%A"
 setlocal EnableDelayedExpansion
 
-set "//=rem"
+
 
 set "reset=%esc%[0m"
 set "purple=%esc%[95m"
@@ -27,13 +27,11 @@ set "brightwhite=%esc%[97m"
 
 set "error=[%red%error%reset%] command not found.!
 
-
 :checkuser
-if exist "C:\Users\fahad\Documents\CORE\data\userdata" (
+if exist "%USERPROFILE%\Documents\CORE\data\userdata\ownerlog.txt" (
 goto menu
 ) else (
-set /p username=username:  
-goto menu
+ exit
 )
 
 :menu
@@ -46,6 +44,10 @@ set /p choice2=:
 echo %blue%----------------------------------------------------------------------%reset%
 echo %blue%----------------------------------------------------------------------%reset%
 echo.
+
+if /i "%choice2%"=="exit" exit
+
+if /i "%choice2%"=="free typing" goto freetyping
 
 if /i "%choice2%"=="cls" goto menu
 
@@ -95,9 +97,7 @@ goto :menu
 
 
 :systemtools
-echo page %red%systemtools%reset%
-
-
+echo (page) %red%systemtools%reset%
 
 
 set /p system=choice:
@@ -134,14 +134,15 @@ if /i "%clock%"=="cls" goto menu
 
 
 :apps 
+echo (page) %red%installed apps%reset%
+
 set /p app=
-if /i "%app%"=="dir /b apps" dir /b "%USERPROFILE%\Documents\CORE\apps\"
+if /i "%app%"=="dir /b apps" dir "%USERPROFILE%\Documents\CORE\apps\"
 if /i "%app%"=="number guesser.bat" call "%USERPROFILE%\Documents\core\apps\number guesser.bat"
 if /i "%app%"=="note.bat" call "%USERPROFILE%\Documents\core\apps\note.bat"
 if /i "%app%"=="type fast.py" call "%USERPROFILE%\Documents\core\apps\type fast.py"\
 if /i "%app%"=="cls" goto menu
 
-else
 echo.
 echo %error%
 pause >nul
@@ -244,7 +245,16 @@ echo ================================================
 echo.
 goto menu   
 
+:freetyping
+set /p line=
+
+
+
+
+
+
 :taskmanger
+echo (page) %red%taskmanger%reset%
 
 set /p task=%USERPROFILE%~$
 
